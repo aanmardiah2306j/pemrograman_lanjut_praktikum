@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>CSRF Attack Test</title>
+</head>
+<body>
+    <h1>🔴 CSRF Attack Test - Form Eksternal Tanpa Token</h1>
+    <p>Form ini mencoba mengirim data TANPA CSRF token. Seharusnya <strong>ditolak dengan 403 Forbidden</strong>.</p>
+    
+    <form method="POST" action="http://localhost/skincare_bpn_app/index.php?c=pemilik&a=save">
+        <label>Nama Owner:</label><br>
+        <input type="text" name="nama_owner" value="Hacker Jahat"><br><br>
+        
+        <label>Kontak:</label><br>
+        <input type="text" name="kontak_pemilik" value="08123456789"><br><br>
+        
+        <label>Email:</label><br>
+        <input type="email" name="email_pemilik" value="hacker@evil.com"><br><br>
+        
+        <!-- TIDAK ADA csrf_token! -->
+        
+        <button type="submit">🚨 Kirim Attack (Harus Gagal!)</button>
+    </form>
+    
+    <hr>
+    <p><strong>Expected Result:</strong> "403 Forbidden - CSRF token tidak valid"</p>
+</body>
+</html>
